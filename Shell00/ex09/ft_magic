@@ -1,0 +1,24 @@
+#!/bin/bash
+
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 <fichier>"
+    exit 1
+fi
+
+file=$1
+
+if [ ! -f "$file" ]; then
+    echo "Erreur lors de l'ouverture du fichier $file"
+    exit 1
+fi
+
+offset=41
+length=2
+
+data=$(dd bs=1 skip=$offset count=$length if="$file" 2>/dev/null)
+
+if [ "$data" = "42" ]; then
+    echo "Le fichier $file est un 42 file."
+else
+    echo "Le fichier $file n'est pas un 42 file."
+fi
